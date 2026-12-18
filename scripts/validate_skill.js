@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+const SKILL_SPEC = {
+  "id": "137",
+  "slug": "ads-lazada-sponsored-max",
+  "title": "Tối ưu Lazada Sponsored Solutions và đấu thầu từ khóa",
+  "description": "Hướng dẫn vận hành bộ giải pháp Lazada Sponsored Solutions (Sponsored Discovery, Sponsored Search, Sponsored Affiliate, Sponsored Max) giúp tăng hiển thị sản phẩm, tối ưu ROI và mở rộng doanh số bền vững.",
+  "category": "Quảng cáo Trả phí Đa kênh (Paid Ads & Growth)",
+  "language": "vi",
+  "nd30Compliant": false,
+  "inputsRequired": [
+    {
+      "field": "Danh mục SKU & Mục tiêu ROI",
+      "detail": "Giá bán, giá vốn, phí sàn LazMall/Thường, mức ROI mục tiêu cho từng nhóm sản phẩm."
+    },
+    {
+      "field": "Điểm nội dung sản phẩm (Content Score)",
+      "detail": "Chất lượng ảnh, mô tả, thuộc tính sản phẩm trên Lazada Seller Center."
+    },
+    {
+      "field": "Lịch sử hiệu suất gian hàng",
+      "detail": "Traffic tự nhiên, tỷ lệ chuyển đổi (CR), các từ khóa mang lại doanh thu chính trên Business Advisor."
+    },
+    {
+      "field": "Ngân sách chiến dịch",
+      "detail": "Ngân sách ngày (Daily Budget) và ngân sách dự phòng cho các chiến dịch Mega Campaign."
+    }
+  ],
+  "workflowSteps": [
+    {
+      "stepTitle": "Kiểm tra Content Score và điều kiện sẵn sàng của SKU",
+      "actions": [
+        "Đảm bảo các SKU chạy Ads đạt Content Score >= 80/100, có ảnh nền sạch/rõ ưu đãi, tiêu đề chứa từ khóa chính và có đánh giá tích cực.",
+        "Cài đặt sẵn Mã giảm giá tích lũy/Voucher Shop và Flexi Combo để nâng cao tỷ lệ chuyển đổi khi khách bấm vào từ quảng cáo."
+      ]
+    },
+    {
+      "stepTitle": "Cấu trúc chiến dịch Sponsored Discovery (Tìm kiếm & Gợi ý)",
+      "actions": [
+        "Chọn chế độ Thủ công (Manual) cho các SKU Hero để kiểm soát chặt danh sách từ khóa tìm kiếm và vị trí Gợi ý (Recommendations).",
+        "Sử dụng dữ liệu từ Business Advisor để đưa các từ khóa đang có CR cao vào chiến dịch, đặt giá thầu khởi điểm bằng 80%-100% giá gợi ý."
+      ]
+    },
+    {
+      "stepTitle": "Triển khai Sponsored Max và Sponsored Affiliate bổ trợ",
+      "actions": [
+        "Dùng Sponsored Max (chế độ Automated ROI) cho nhóm sản phẩm đa dạng hoặc khi thiếu nhân lực tối ưu từ khóa thủ công hàng ngày.",
+        "Bật Sponsored Affiliate với mức hoa hồng cộng thêm hợp lý (3%-8% tùy ngành) để thu hút mạng lưới publisher/KOL bên ngoài kéo đơn theo mô hình trả phí khi có đơn thành công (CPA)."
+      ]
+    },
+    {
+      "stepTitle": "Tối ưu từ khóa và ngân sách theo chu kỳ tuần",
+      "actions": [
+        "Theo dõi báo cáo Sponsored Discovery mỗi 7 ngày: tăng thầu 10%-15% cho từ khóa có ROI vượt mục tiêu; tạm dừng từ khóa tốn tiền không ra đơn.",
+        "Sử dụng tính năng Boost trong ngày chiến dịch lớn (Mega Campaign) để không bị mất hiển thị ở khung giờ vàng (0h-2h, 12h-14h, 20h-24h)."
+      ]
+    },
+    {
+      "stepTitle": "Đối soát tổng hiệu quả Ads và Organic Lift",
+      "actions": [
+        "Đánh giá tác động của Sponsored Solutions lên tổng GMV toàn shop (Total Store Revenue) trên Business Advisor thay vì chỉ nhìn GMV trực tiếp từ Ads.",
+        "Điều chỉnh phân bổ ngân sách giữa Discovery, Max và Affiliate theo tỷ trọng đóng góp lợi nhuận ròng."
+      ]
+    }
+  ],
+  "rules": [
+    "ROI Lazada Ads = Doanh thu từ quảng cáo / Chi phí quảng cáo (Cần đối chiếu với ROI hòa vốn sau phí sàn & voucher).",
+    "Phân bổ ngân sách tham khảo: 60% Sponsored Discovery (Manual Hero SKUs) - 25% Sponsored Max - 15% Sponsored Affiliate.",
+    "Ngưỡng tối ưu Content Score sản phẩm trước khi chạy Ads: >= 80 điểm trên Lazada Seller Center."
+  ],
+  "pitfalls": [
+    "Chạy song song Sponsored Discovery và Sponsored Max cho cùng một SKU với mục tiêu xung đột nhau.",
+    "Đặt hoa hồng Sponsored Affiliate quá thấp (< 2%) khiến publisher không mặn mà đẩy link sản phẩm.",
+    "Không chuẩn bị voucher và tồn kho trước ngày Mega Campaign, dẫn đến tốn tiền click nhưng khách thoát ra vì giá kém hấp dẫn."
+  ],
+  "checklist": [
+    "Kế hoạch phối hợp Sponsored Discovery, Sponsored Max và Sponsored Affiliate theo từng nhóm SKU.",
+    "Bảng tính ROI mục tiêu và mức hoa hồng Affiliate an toàn theo biên lợi nhuận.",
+    "Danh sách từ khóa trọng tâm và quy trình tối ưu giá thầu hàng tuần.",
+    "Checklist chuẩn bị Content Score, Voucher và ngân sách Boost cho ngày Mega Sale."
+  ]
+};
+
+function buildTemplate() {
+  const tpl = {};
+  for (const item of SKILL_SPEC.inputsRequired) {
+    tpl[item.field] = "";
+  }
+  return tpl;
+}
+
+function validateInput(payload) {
+  const present = [];
+  const missing = [];
+  for (const item of SKILL_SPEC.inputsRequired) {
+    const val = payload[item.field];
+    if (val === undefined || val === null || String(val).trim() === "") missing.push(item.field);
+    else present.push(item.field);
+  }
+  const total = SKILL_SPEC.inputsRequired.length;
+  const score = total > 0 ? Math.round((present.length / total) * 1000) / 10 : 100;
+  return { slug: SKILL_SPEC.slug, ready: missing.length === 0, readinessPercent: score, presentFields: present, missingFields: missing };
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const tplIdx = args.indexOf("--template");
+  if (tplIdx !== -1 && args[tplIdx + 1]) {
+    const target = path.resolve(args[tplIdx + 1]);
+    fs.writeFileSync(target, JSON.stringify(buildTemplate(), null, 2) + "\n", "utf8");
+    console.log("Created template:", target);
+    return;
+  }
+  const valIdx = args.indexOf("--validate");
+  if (valIdx !== -1 && args[valIdx + 1]) {
+    const result = validateInput(JSON.parse(fs.readFileSync(path.resolve(args[valIdx + 1]), "utf8")));
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.ready) process.exitCode = 2;
+    return;
+  }
+  if (args.includes("--checklist")) {
+    SKILL_SPEC.checklist.forEach((item, i) => console.log(`${i + 1}. [ ] ${item}`));
+    return;
+  }
+  console.log(JSON.stringify({
+    id: SKILL_SPEC.id,
+    slug: SKILL_SPEC.slug,
+    title: SKILL_SPEC.title,
+    category: SKILL_SPEC.category,
+    requiredFields: SKILL_SPEC.inputsRequired.map((x) => x.field),
+  }, null, 2));
+}
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = { SKILL_SPEC, buildTemplate, validateInput };
